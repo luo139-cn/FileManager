@@ -123,6 +123,14 @@
             android:layout_height="36dp"
             android:layout_weight="1"
             android:text="@string/paste"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btn_sel_more"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_weight="1"
+            android:text="更多"
             android:textSize="12sp"
             android:layout_marginEnd="4dp" />
     </LinearLayout>
