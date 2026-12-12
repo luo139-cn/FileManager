@@ -39,11 +39,33 @@ jobs:
       - name: Build Release APK
         run: ./gradlew assembleRelease --no-daemon
 
+      - name: Generate debug keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore app/debug.jks \
+            -alias debug \
+            -storepass android \
+            -keypass android \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=FileManager, OU=Dev, O=FileManager, L=Unknown, ST=Unknown, C=CN"
+
+      - name: Sign APK
+        run: |
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks app/debug.jks \
+            --ks-key-alias debug \
+            --ks-pass pass:android \
+            --key-pass pass:android \
+            --min-sdk-version 21 \
+            --out app-release-signed.apk \
+            app/build/outputs/apk/release/app-release-unsigned.apk
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: FileManager-apk
-          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          path: app-release-signed.apk
 
       - name: Create Release
         uses: softprops/action-gh-release@v2
@@ -53,5 +75,5 @@ jobs:
           body: |
             文件管理器 - 最低 Android 5.0 (API 21)
             功能：浏览/复制/剪切/粘贴/删除/新建文件夹/搜索/排序
-            注：APK 未签名，安装时需开启"允许未知来源"，或用 apksigner 自行签名。
-          files: app/build/outputs/apk/release/app-release-unsigned.apk
+            已用 debug keystore 签名，安装时仍需开启"允许未知来源"。
+          files: app-release-signed.apk
