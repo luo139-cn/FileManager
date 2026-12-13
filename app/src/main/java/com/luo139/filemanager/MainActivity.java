@@ -88,6 +88,10 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
         btnToggle.setOnClickListener(v -> togglePanes());
         btnTransfer.setOnClickListener(v -> showTransferMenu(v));
         findViewById(R.id.btn_custom_color).setOnClickListener(v -> showColorPicker());
+        findViewById(R.id.btn_about).setOnClickListener(v -> {
+            drawerLayout.closeDrawer(android.view.Gravity.START);
+            showAboutDialog();
+        });
         findViewById(R.id.btn_theme).setOnClickListener(v -> toggleTheme());
         findViewById(R.id.btn_search).setOnClickListener(v -> showGlobalMenu(v));
 
@@ -421,6 +425,51 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
         Toast.makeText(this, (move ? "移动" : "复制") + (allOk ? "完成" : "完成（部分同名跳过）"), Toast.LENGTH_SHORT).show();
     }
 
+    // ---------- 关于 / 开源协议 ----------
+    private void showAboutDialog() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("文件管理器 v1.0\n最低 Android 5.0\n\n");
+        sb.append("基于 Apache License 2.0 开源\n可自由使用、修改、分发\n\n");
+        sb.append("项目仓库:\ngithub.com/luo139-cn/FileManager");
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("关于")
+                .setMessage(sb.toString())
+                .setPositiveButton("查看完整协议", (d, w) -> showLicenseText())
+                .setNeutralButton("打开仓库", (d, w) -> {
+                    try {
+                        Intent i = new Intent(Intent.ACTION_VIEW,
+                                Uri.parse("https://github.com/luo139-cn/FileManager"));
+                        startActivity(i);
+                    } catch (Exception e) {
+                        Toast.makeText(this, "无法打开浏览器", Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .setNegativeButton("关闭", null)
+                .show();
+    }
+
+    private void showLicenseText() {
+        try {
+            java.io.InputStream in = getResources().openRawResource(R.raw.license_apache);
+            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[4096];
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            in.close();
+            String text = new String(out.toByteArray(), "UTF-8");
+            android.webkit.WebView web = new android.webkit.WebView(this);
+            web.loadDataWithBaseURL(null, "<pre style='white-space:pre-wrap;font-size:12px;'>"
+                    + text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                    + "</pre>", "text/html", "UTF-8", null);
+            new android.app.AlertDialog.Builder(this).setTitle("Apache License 2.0")
+                    .setView(web)
+                    .setPositiveButton("关闭", null)
+                    .show();
+        } catch (Exception e) {
+            Toast.makeText(this, "无法读取协议", Toast.LENGTH_SHORT).show();
+        }
+    }
+
     // ---------- 全局菜单（搜索/回收站/书签/跳转） ----------
     private void showGlobalMenu(View anchor) {
         PopupMenu popup = new PopupMenu(this, anchor);
@@ -429,6 +478,7 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
         popup.getMenu().add(0, 2, 2, "书签管理");
         popup.getMenu().add(0, 3, 3, "回收站");
         popup.getMenu().add(0, 4, 4, "添加到书签");
+        popup.getMenu().add(0, 5, 5, "关于 / 开源协议");
         popup.setOnMenuItemClickListener(item -> {
             switch (item.getItemId()) {
                 case 0: showSearchDialog(); break;
@@ -443,6 +493,7 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
                         Toast.makeText(this, "已添加书签", Toast.LENGTH_SHORT).show();
                     }
                     break;
+                case 5: showAboutDialog(); break;
             }
             return true;
         });

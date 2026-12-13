@@ -20,3 +20,10 @@
 GitHub Actions 自动编译已签名 APK，每次 push 后去 Releases 下载。
 
 本地：`./gradlew assembleRelease`
+
+
+## 开源协议
+
+本项目基于 [Apache License 2.0](LICENSE) 开源，可自由使用、修改、分发（需保留协议与版权声明）。
+
+Copyright 2026 luo139
