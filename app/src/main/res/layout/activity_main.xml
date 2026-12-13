@@ -30,6 +30,15 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="菜单" />
 
+            <ImageButton
+                android:id="@+id/btn_parent"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_back"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="上级目录"
+                android:rotation="-90" />
+
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"

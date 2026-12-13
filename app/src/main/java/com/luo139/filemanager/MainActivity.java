@@ -96,6 +96,10 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
             drawerLayout.closeDrawer(android.view.Gravity.START);
             showAboutDialog();
         });
+        findViewById(R.id.btn_parent).setOnClickListener(v -> {
+            if (onBackPressedHelper()) return;
+            Toast.makeText(this, "已在根目录", Toast.LENGTH_SHORT).show();
+        });
         findViewById(R.id.btn_theme).setOnClickListener(v -> toggleTheme());
         findViewById(R.id.btn_search).setOnClickListener(v -> showGlobalMenu(v));
 
@@ -543,6 +547,19 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
     }
 
     /** 当前「活动窗」：优先有选中的，否则右边（双窗时），否则左边 */
+    /** 活动窗格返回上级；双窗时优先最后触摸的那个 */
+    private boolean onBackPressedHelper() {
+        FilePane p = (dualMode && rightVisible && lastTouchedPane != null) ? lastTouchedPane : activePane();
+        if (p != null && p.getCurrentDir() != null) {
+            File cur = p.getCurrentDir();
+            File parent = cur.getParentFile();
+            if (parent != null && !parent.getAbsolutePath().equals(cur.getAbsolutePath())) {
+                return p.goBack();
+            }
+        }
+        return false;
+    }
+
     private FilePane activePane() {
         if (dualMode && rightVisible && !rightPane.getSelected().isEmpty()) return rightPane;
         if (!leftPane.getSelected().isEmpty()) return leftPane;
@@ -630,6 +647,7 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
         popup.getMenu().add(0, 2, 2, "压缩为 ZIP");
         popup.getMenu().add(0, 3, 3, "添加到书签");
         popup.getMenu().add(0, 4, 4, "分享");
+        popup.getMenu().add(0, 7, 7, "Hex 查看");
         if (file.getName().toLowerCase().endsWith(".apk"))
             popup.getMenu().add(0, 5, 5, "APK 信息 / 逆向");
         popup.setOnMenuItemClickListener(item -> {
@@ -645,6 +663,13 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
                     break;
                 case 4: shareFiles(Collections.singletonList(file)); break;
                 case 5: showApkInfo(file); break;
+                case 7:
+                    if (file.isFile()) {
+                        Intent hi = new Intent(this, HexViewerActivity.class);
+                        hi.putExtra("path", file.getAbsolutePath());
+                        startActivity(hi);
+                    } else Toast.makeText(this, "只能查看文件", Toast.LENGTH_SHORT).show();
+                    break;
             }
             return true;
         });
@@ -884,13 +909,6 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
 
     @Override
     public void onBackPressed() {
-        if (drawerLayout.isDrawerOpen(android.view.Gravity.START)) {
-            drawerLayout.closeDrawer(android.view.Gravity.START);
-            return;
-        }
-        // 只退最近操作的那个窗格
-        FilePane target = (dualMode && rightVisible && lastTouchedPane == rightPane) ? rightPane : leftPane;
-        if (target.goBack()) return;
-        super.onBackPressed();
+        if (!onBackPressedHelper()) super.onBackPressed();
     }
 }
