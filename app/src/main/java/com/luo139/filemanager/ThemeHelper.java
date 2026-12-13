@@ -21,14 +21,12 @@ public class ThemeHelper {
     private static final int DEFAULT = 0xFF2B2B2B;
 
     // 预设色
-    public static final int[][] PRESETS = {
-        {0xFF2B2B2B, "灰黑"},
-        {0xFF1976D2, "蓝"},
-        {0xFF00897B, "青绿"},
-        {0xFFEF6C00, "橙"},
-        {0xFFC2185B, "粉"},
-        {0xFF7B1FA2, "紫"},
-        {0xFF388E3C, "绿"}
+    public static final int[] COLORS = {
+        0xFF2B2B2B, 0xFF1976D2, 0xFF00897B, 0xFFEF6C00,
+        0xFFC2185B, 0xFF7B1FA2, 0xFF388E3C
+    };
+    public static final String[] NAMES = {
+        "灰黑", "蓝", "青绿", "橙", "粉", "紫", "绿"
     };
 
     public static int getColor(Context c) {
@@ -73,8 +71,9 @@ public class ThemeHelper {
         int accent = dark ? lighten(userColor, 0.4f) : userColor;
 
         // 顶部全局栏（activity_main.xml 里第一个 LinearLayout）
-        View topBar = a.findViewById(R.id.btn_menu) != null
-                ? ((View) a.findViewById(R.id.btn_menu)).getParent() : null;
+        View btnMenu = a.findViewById(R.id.btn_menu);
+        View topBar = (btnMenu != null && btnMenu.getParent() instanceof View)
+                ? (View) btnMenu.getParent() : null;
         if (topBar instanceof android.widget.LinearLayout) {
             ((android.widget.LinearLayout) topBar).setBackgroundColor(barColor);
             // 顶栏内所有 TextView 改文字色

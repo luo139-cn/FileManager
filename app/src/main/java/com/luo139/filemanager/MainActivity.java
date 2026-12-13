@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.Settings;
@@ -143,12 +144,12 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
     private void showColorPicker() {
         android.app.AlertDialog.Builder b = new android.app.AlertDialog.Builder(this);
         b.setTitle("选择主题色");
-        String[] names = new String[ThemeHelper.PRESETS.length + 1];
-        for (int i = 0; i < ThemeHelper.PRESETS.length; i++) names[i] = ThemeHelper.PRESETS[i][1];
-        names[ThemeHelper.PRESETS.length] = "自定义色号…";
+        String[] names = new String[ThemeHelper.COLORS.length + 1];
+        for (int i = 0; i < ThemeHelper.COLORS.length; i++) names[i] = ThemeHelper.NAMES[i];
+        names[ThemeHelper.COLORS.length] = "自定义色号…";
         b.setItems(names, (d, which) -> {
-            if (which < ThemeHelper.PRESETS.length) {
-                ThemeHelper.setColor(this, ThemeHelper.PRESETS[which][0]);
+            if (which < ThemeHelper.COLORS.length) {
+                ThemeHelper.setColor(this, ThemeHelper.COLORS[which]);
                 recreate();
             } else showHexColorInput();
         });
