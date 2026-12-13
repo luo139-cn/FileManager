@@ -53,7 +53,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="36dp"
                 android:text="搜索"
-                android:textSize="12sp"
+                android:textSize="13sp"
+                android:textStyle="bold"
                 android:minWidth="0dp"
                 android:paddingStart="10dp"
                 android:paddingEnd="10dp" />
@@ -63,7 +64,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="36dp"
                 android:text="互传"
-                android:textSize="12sp"
+                android:textSize="13sp"
+                android:textStyle="bold"
                 android:minWidth="0dp"
                 android:paddingStart="10dp"
                 android:paddingEnd="10dp" />
@@ -73,7 +75,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="36dp"
                 android:text="单窗"
-                android:textSize="12sp"
+                android:textSize="13sp"
+                android:textStyle="bold"
                 android:minWidth="0dp"
                 android:paddingStart="10dp"
                 android:paddingEnd="10dp" />
@@ -113,10 +116,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="侧边栏选目录；长按菜单可重命名/属性/压缩"
-            android:textSize="11sp"
+            android:textSize="12sp"
+            android:textStyle="bold"
             android:textColor="@color/a12_on_surface_variant"
             android:background="@color/a12_surface"
-            android:padding="6dp"
+            android:padding="8dp"
             android:gravity="center" />
     </LinearLayout>
 

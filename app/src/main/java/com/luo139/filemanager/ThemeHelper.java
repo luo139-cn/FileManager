@@ -80,6 +80,8 @@ public class ThemeHelper {
             android.view.ViewGroup group = (android.view.ViewGroup) topBar;
             for (int i = 0; i < group.getChildCount(); i++) {
                 View child = group.getChildAt(i);
+                // Button 保持自带样式（浅底深字），原本就清晰，切勿刷成白字
+                if (child instanceof android.widget.Button) continue;
                 if (child instanceof TextView) ((TextView) child).setTextColor(onBar);
                 else if (child instanceof ImageButton) tintImageView((ImageButton) child, onBar);
             }
