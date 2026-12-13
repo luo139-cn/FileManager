@@ -434,18 +434,35 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
         new Thread(() -> {
             ApkInfo.Info info = ApkInfo.parse(apk, getPackageManager());
             String text = ApkInfo.format(info);
-            runOnUiThread(() -> {
-                android.webkit.WebView web = new android.webkit.WebView(this);
-                web.loadDataWithBaseURL(null, "<pre style='white-space:pre-wrap;font-size:11px;'>"
-                        + text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-                        + "</pre>", "text/html", "UTF-8", null);
-                new android.app.AlertDialog.Builder(this)
-                        .setTitle("APK 信息")
-                        .setView(web)
-                        .setPositiveButton("关闭", null)
-                        .show();
-            });
+            ApkParser.Result deep = ApkParser.parse(apk);
+            StringBuilder full = new StringBuilder(text);
+            full.append("\n========== 深度解析 (Apktool 轻量实现) ==========\n\n");
+            full.append("--- AndroidManifest.xml (解码) ---\n")
+                    .append(deep.manifest.isEmpty() ? "(空)" : deep.manifest).append("\n");
+            full.append("--- resources.arsc 字符串 (前500) ---\n");
+            for (int i = 0; i < Math.min(500, deep.arscStrings.size()); i++)
+                full.append("  ").append(deep.arscStrings.get(i)).append("\n");
+            full.append("\n--- DEX 类名 (前300) ---\n");
+            for (int i = 0; i < Math.min(300, deep.dexClasses.size()); i++)
+                full.append("  ").append(deep.dexClasses.get(i)).append("\n");
+            full.append("\n--- DEX 有用字符串 (前200) ---\n");
+            for (int i = 0; i < Math.min(200, deep.dexStrings.size()); i++)
+                full.append("  ").append(deep.dexStrings.get(i)).append("\n");
+            String finalText = full.toString();
+            runOnUiThread(() -> showApkInfoDialog(finalText));
         }).start();
+    }
+
+    private void showApkInfoDialog(String text) {
+        android.webkit.WebView web = new android.webkit.WebView(this);
+        web.loadDataWithBaseURL(null, "<pre style='white-space:pre-wrap;font-size:10px;line-height:1.35;'>"
+                + text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                + "</pre>", "text/html", "UTF-8", null);
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("APK 信息 (含深度解析)")
+                .setView(web)
+                .setPositiveButton("关闭", null)
+                .show();
     }
 
     // ---------- 关于 / 开源协议 ----------
