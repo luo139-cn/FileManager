@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="AppTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
-        <item name="colorPrimary">#FF6200EE</item>
-        <item name="colorPrimaryDark">#FF3700B3</item>
-        <item name="colorAccent">#FF03DAC5</item>
+        <item name="colorPrimary">@color/a12_primary</item>
+        <item name="colorPrimaryDark">@color/a12_primary_dark</item>
+        <item name="colorAccent">@color/a12_tertiary</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
 </resources>

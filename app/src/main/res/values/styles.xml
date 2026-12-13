@@ -1,9 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="AppTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
-        <item name="colorPrimary">#FF6200EE</item>
-        <item name="colorPrimaryDark">#FF3700B3</item>
-        <item name="colorAccent">#FF03DAC5</item>
+    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/a12_primary</item>
+        <item name="colorPrimaryDark">@color/a12_primary_dark</item>
+        <item name="colorAccent">@color/a12_tertiary</item>
+        <item name="colorSurface">@color/a12_surface</item>
+        <item name="android:colorBackground">@color/a12_background</item>
+        <item name="android:textColorPrimary">@color/a12_on_surface</item>
+        <item name="android:textColorSecondary">@color/a12_on_surface_variant</item>
         <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:navigationBarColor">@color/a12_surface</item>
+        <item name="android:statusBarColor">@color/a12_primary_dark</item>
+        <item name="materialButtonStyle">@style/A12Button</item>
+    </style>
+
+    <style name="A12Button" parent="Widget.MaterialComponents.Button.UnelevatedButton">
+        <item name="cornerRadius">20dp</item>
+        <item name="backgroundTint">@color/a12_primary_container</item>
+        <item name="textColor">@color/a12_on_primary_container</item>
+        <item name="textAllCaps">false</item>
+    </style>
+
+    <style name="A12Card">
+        <item name="android:background">@drawable/bg_a12_card</item>
     </style>
 </resources>

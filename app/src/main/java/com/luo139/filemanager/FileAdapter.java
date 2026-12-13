@@ -22,12 +22,24 @@ public class FileAdapter extends RecyclerView.Adapter<FileAdapter.ViewHolder> {
     private List<File> files = new ArrayList<>();
     private OnItemClickListener listener;
     private boolean selectionMode = false;
+    private boolean compact = false;
     private List<File> selected = new ArrayList<>();
     private SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault());
 
     public interface OnItemClickListener {
         void onItemClick(File file, int position);
         void onItemLongClick(File file, int position);
+    }
+
+    public FileAdapter() { this(false); }
+
+    public FileAdapter(boolean compact) { this.compact = compact; }
+
+    public void setCompact(boolean compact) {
+        if (this.compact != compact) {
+            this.compact = compact;
+            notifyDataSetChanged();
+        }
     }
 
     public void setListener(OnItemClickListener listener) { this.listener = listener; }
@@ -62,13 +74,33 @@ public class FileAdapter extends RecyclerView.Adapter<FileAdapter.ViewHolder> {
         File f = files.get(position);
         holder.name.setText(f.getName());
         holder.icon.setImageResource(f.isDirectory() ? R.drawable.ic_folder : R.drawable.ic_file);
-        if (f.isDirectory()) {
-            File[] children = f.listFiles();
-            int count = children == null ? 0 : children.length;
-            holder.info.setText(count + " 项  ·  " + df.format(new Date(f.lastModified())));
+
+        if (compact) {
+            // 双窗模式：小图标 + 单行信息，字体缩小
+            holder.icon.getLayoutParams().width = 30;
+            holder.icon.getLayoutParams().height = 30;
+            holder.name.setTextSize(13);
+            holder.info.setTextSize(10);
+            if (f.isDirectory()) {
+                File[] children = f.listFiles();
+                holder.info.setText((children == null ? 0 : children.length) + " 项");
+            } else {
+                holder.info.setText(formatSize(f.length()));
+            }
         } else {
-            holder.info.setText(formatSize(f.length()) + "  ·  " + df.format(new Date(f.lastModified())));
+            holder.icon.getLayoutParams().width = 40;
+            holder.icon.getLayoutParams().height = 40;
+            holder.name.setTextSize(15);
+            holder.info.setTextSize(12);
+            if (f.isDirectory()) {
+                File[] children = f.listFiles();
+                int count = children == null ? 0 : children.length;
+                holder.info.setText(count + " 项  ·  " + df.format(new Date(f.lastModified())));
+            } else {
+                holder.info.setText(formatSize(f.length()) + "  ·  " + df.format(new Date(f.lastModified())));
+            }
         }
+
         holder.checkBox.setVisibility(selectionMode ? View.VISIBLE : View.GONE);
         holder.checkBox.setChecked(selected.contains(f));
         holder.itemView.setOnClickListener(v -> {

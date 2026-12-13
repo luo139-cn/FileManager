@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="56dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:background="?attr/selectableItemBackground">
+
+    <ImageView
+        android:id="@+id/drawer_icon"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@drawable/ic_drawer_root" />
+
+    <TextView
+        android:id="@+id/drawer_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="存储根目录"
+        android:textSize="15sp"
+        android:textColor="@color/a12_on_surface"
+        android:paddingStart="16dp" />
+</LinearLayout>

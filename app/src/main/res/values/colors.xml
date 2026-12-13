@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12 (Material You) 风格配色 -->
+    <color name="a12_primary">#FF6750A4</color>
+    <color name="a12_primary_dark">#FF3F2B6D</color>
+    <color name="a12_primary_container">#FFEADDFF</color>
+    <color name="a12_on_primary">#FFFFFFFF</color>
+    <color name="a12_on_primary_container">#FF21005D</color>
+    <color name="a12_secondary">#FF625B71</color>
+    <color name="a12_secondary_container">#FFE8DEF8</color>
+    <color name="a12_tertiary">#FF7D5260</color>
+    <color name="a12_surface">#FFFFFBFE</color>
+    <color name="a12_surface_variant">#FFE7E0EC</color>
+    <color name="a12_on_surface">#FF1D1B20</color>
+    <color name="a12_on_surface_variant">#FF49454F</color>
+    <color name="a12_outline">#FF79747E</color>
+    <color name="a12_background">#FFFFFBFE</color>
+    <color name="a12_neutral">#FFF5F5F5</color>
+</resources>
