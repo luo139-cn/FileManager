@@ -23,6 +23,7 @@ public class FileAdapter extends RecyclerView.Adapter<FileAdapter.ViewHolder> {
     private OnItemClickListener listener;
     private boolean selectionMode = false;
     private boolean compact = false;
+    private float fontScale = 1f;
     private List<File> selected = new ArrayList<>();
     private SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault());
 
@@ -33,7 +34,14 @@ public class FileAdapter extends RecyclerView.Adapter<FileAdapter.ViewHolder> {
 
     public FileAdapter() { this(false); }
 
-    public FileAdapter(boolean compact) { this.compact = compact; }
+    public FileAdapter(boolean compact) {
+        this.compact = compact;
+    }
+
+    public void setFontScale(float scale) {
+        this.fontScale = scale;
+        notifyDataSetChanged();
+    }
 
     public void setCompact(boolean compact) {
         if (this.compact != compact) {
@@ -79,8 +87,8 @@ public class FileAdapter extends RecyclerView.Adapter<FileAdapter.ViewHolder> {
             // 双窗模式：小图标 + 单行信息，字体缩小
             holder.icon.getLayoutParams().width = 30;
             holder.icon.getLayoutParams().height = 30;
-            holder.name.setTextSize(13);
-            holder.info.setTextSize(10);
+            holder.name.setTextSize(13 * fontScale);
+            holder.info.setTextSize(10 * fontScale);
             if (f.isDirectory()) {
                 File[] children = f.listFiles();
                 holder.info.setText((children == null ? 0 : children.length) + " 项");
@@ -90,8 +98,8 @@ public class FileAdapter extends RecyclerView.Adapter<FileAdapter.ViewHolder> {
         } else {
             holder.icon.getLayoutParams().width = 40;
             holder.icon.getLayoutParams().height = 40;
-            holder.name.setTextSize(15);
-            holder.info.setTextSize(12);
+            holder.name.setTextSize(15 * fontScale);
+            holder.info.setTextSize(12 * fontScale);
             if (f.isDirectory()) {
                 File[] children = f.listFiles();
                 int count = children == null ? 0 : children.length;

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/a12_background">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="52dp"
+        android:orientation="horizontal" android:background="@color/a12_primary" android:gravity="center_vertical">
+        <ImageButton android:id="@+id/remote_back" android:layout_width="40dp" android:layout_height="40dp"
+            android:src="@drawable/ic_back" android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="返回" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="远程管理" android:textSize="17sp" android:textStyle="bold"
+            android:textColor="@color/a12_on_primary" android:paddingStart="8dp" />
+    </LinearLayout>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="同一 WiFi 下，用电脑浏览器访问下面的地址管理手机文件。" android:textSize="13sp"
+                android:textColor="@color/a12_on_surface_variant" android:lineSpacingExtra="4dp" />
+
+            <TextView android:id="@+id/remote_url" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="http://192.168.1.x:8765" android:textSize="18sp" android:textStyle="bold"
+                android:textColor="@color/a12_primary" android:padding="12dp" android:layout_marginTop="10dp"
+                android:background="@drawable/bg_a12_card" android:textIsSelectable="true" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="12dp">
+                <TextView android:id="@+id/remote_status" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="○ 已停止" android:textSize="14sp"
+                    android:textColor="#9E9E9E" />
+                <Button android:id="@+id/remote_toggle" android:layout_width="wrap_content" android:layout_height="40dp"
+                    android:text="启动服务" android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- FTP 服务 -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="FTP 服务（端口 2121）" android:textSize="14sp" android:textStyle="bold"
+                android:textColor="@color/a12_on_surface" android:layout_marginTop="20dp" />
+            <TextView android:id="@+id/ftp_url" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="ftp://192.168.1.x:2121" android:textSize="15sp" android:textStyle="bold"
+                android:textColor="@color/a12_primary" android:padding="10dp" android:layout_marginTop="6dp"
+                android:background="@drawable/bg_a12_card" android:textIsSelectable="true" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="8dp">
+                <TextView android:id="@+id/ftp_status" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="○ 已停止" android:textSize="14sp"
+                    android:textColor="#9E9E9E" />
+                <Button android:id="@+id/ftp_toggle" android:layout_width="wrap_content" android:layout_height="40dp"
+                    android:text="启动 FTP" android:textSize="13sp" />
+            </LinearLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="FTP 客户端：主机填上面 IP，端口 2121，用户名任意，密码填下方访问密码；被动模式（PASV）。"
+                android:textSize="11sp" android:textColor="@color/a12_on_surface_variant"
+                android:layout_marginTop="6dp" android:lineSpacingExtra="3dp" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="访问密码" android:textSize="14sp" android:textStyle="bold"
+                android:textColor="@color/a12_on_surface" android:layout_marginTop="20dp" />
+            <EditText android:id="@+id/remote_password" android:layout_width="match_parent" android:layout_height="44dp"
+                android:hint="密码" android:inputType="textPassword" android:textSize="14sp"
+                android:background="@drawable/bg_a12_card" android:paddingStart="12dp" android:layout_marginTop="6dp" />
+            <Button android:id="@+id/remote_save_pwd" android:layout_width="wrap_content" android:layout_height="38dp"
+                android:text="保存密码" android:textSize="13sp" android:layout_marginTop="8dp" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="访问日志" android:textSize="14sp" android:textStyle="bold"
+                android:textColor="@color/a12_on_surface" android:layout_marginTop="20dp" />
+            <TextView android:id="@+id/remote_log" android:layout_width="match_parent" android:layout_height="200dp"
+                android:textSize="11sp" android:textColor="@color/a12_on_surface_variant"
+                android:background="@drawable/bg_a12_card" android:padding="10dp" android:layout_marginTop="6dp"
+                android:scrollbars="vertical" android:gravity="top" />
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="⚠ 仅建议在可信 WiFi 使用；请勿把地址发到公网。服务仅在 App 打开期间运行。"
+                android:textSize="11sp" android:textColor="#C62828" android:layout_marginTop="12dp"
+                android:lineSpacingExtra="3dp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

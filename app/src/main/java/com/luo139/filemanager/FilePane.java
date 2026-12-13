@@ -58,6 +58,9 @@ public class FilePane {
         this.activity = activity;
         this.listener = listener;
         this.compactMode = compact;
+        android.content.SharedPreferences sp = SettingsActivity.sp(activity);
+        this.showHidden = sp.getBoolean(SettingsActivity.K_HIDDEN, false);
+        this.sortMode = sp.getInt(SettingsActivity.K_SORT, 0);
         root = activity.getLayoutInflater().inflate(R.layout.pane, null);
         recyclerView = root.findViewById(R.id.pane_recycler);
         tvTitle = root.findViewById(R.id.pane_title);
@@ -100,10 +103,8 @@ public class FilePane {
             }
         });
 
-        btnBack.setOnClickListener(v -> {
-            if (listener != null) listener.onTouched(FilePane.this);
-            goBack();
-        });
+        // 应用字体大小偏好
+        applyFontScale();
         root.findViewById(R.id.pane_btn_sort).setOnClickListener(v -> {
             if (listener != null) listener.onTouched(FilePane.this);
             showSortMenu(v);
@@ -128,6 +129,13 @@ public class FilePane {
     public void setCompact(boolean compact) {
         this.compactMode = compact;
         adapter.setCompact(compact);
+    }
+
+    /** 从设置读取字体大小并应用到适配器 */
+    public void applyFontScale() {
+        int fi = SettingsActivity.sp(activity).getInt(SettingsActivity.K_FONT, 1);
+        float[] scales = {0.85f, 1f, 1.18f, 1.35f};
+        adapter.setFontScale(scales[fi < 0 || fi > 3 ? 1 : fi]);
     }
 
     public void loadDir(File dir) {
@@ -228,6 +236,8 @@ public class FilePane {
         popup.getMenu().add(0, 2, 2, "按日期");
         popup.setOnMenuItemClickListener(item -> {
             sortMode = item.getItemId();
+            SettingsActivity.sp(activity).edit()
+                    .putInt(SettingsActivity.K_SORT, sortMode).apply();
             refresh();
             return true;
         });
@@ -253,6 +263,8 @@ public class FilePane {
                     break;
                 case 5:
                     showHidden = !showHidden;
+                    SettingsActivity.sp(activity).edit()
+                            .putBoolean(SettingsActivity.K_HIDDEN, showHidden).apply();
                     refresh();
                     break;
             }

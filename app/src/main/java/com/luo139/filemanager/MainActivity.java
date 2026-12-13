@@ -88,6 +88,10 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
         btnToggle.setOnClickListener(v -> togglePanes());
         btnTransfer.setOnClickListener(v -> showTransferMenu(v));
         findViewById(R.id.btn_custom_color).setOnClickListener(v -> showColorPicker());
+        findViewById(R.id.btn_settings).setOnClickListener(v -> {
+            drawerLayout.closeDrawer(android.view.Gravity.START);
+            startActivity(new Intent(this, SettingsActivity.class));
+        });
         findViewById(R.id.btn_about).setOnClickListener(v -> {
             drawerLayout.closeDrawer(android.view.Gravity.START);
             showAboutDialog();
@@ -497,6 +501,7 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
         popup.getMenu().add(0, 2, 2, "书签管理");
         popup.getMenu().add(0, 3, 3, "回收站");
         popup.getMenu().add(0, 4, 4, "添加到书签");
+        popup.getMenu().add(0, 6, 6, "设置");
         popup.getMenu().add(0, 5, 5, "关于 / 开源协议");
         popup.setOnMenuItemClickListener(item -> {
             switch (item.getItemId()) {
@@ -513,6 +518,7 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
                     }
                     break;
                 case 5: showAboutDialog(); break;
+                case 6: startActivity(new Intent(this, SettingsActivity.class)); break;
             }
             return true;
         });
@@ -854,6 +860,9 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
         super.onResume();
         ThemeHelper.apply(this);
         if (leftPane.getCurrentDir() == null && checkPermission()) leftPane.loadRoot();
+        else if (leftPane.getCurrentDir() != null) leftPane.refresh();
+        leftPane.applyFontScale();
+        if (rightPane != null) rightPane.applyFontScale();
     }
 
     @Override
