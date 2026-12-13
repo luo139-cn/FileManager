@@ -65,6 +65,7 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
                 .getInt("theme_mode", AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
         AppCompatDelegate.setDefaultNightMode(savedMode);
         setContentView(R.layout.activity_main);
+        ThemeHelper.apply(this);
 
         paneLeftContainer = findViewById(R.id.pane_left);
         paneRightContainer = findViewById(R.id.pane_right);
@@ -85,6 +86,7 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
 
         btnToggle.setOnClickListener(v -> togglePanes());
         btnTransfer.setOnClickListener(v -> showTransferMenu(v));
+        findViewById(R.id.btn_custom_color).setOnClickListener(v -> showColorPicker());
         findViewById(R.id.btn_theme).setOnClickListener(v -> toggleTheme());
         findViewById(R.id.btn_search).setOnClickListener(v -> showGlobalMenu(v));
 
@@ -137,6 +139,40 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
         {"回收站", "ic_drawer_trash"}
     };
 
+    // ---------- 自定义主题色 ----------
+    private void showColorPicker() {
+        android.app.AlertDialog.Builder b = new android.app.AlertDialog.Builder(this);
+        b.setTitle("选择主题色");
+        String[] names = new String[ThemeHelper.PRESETS.length + 1];
+        for (int i = 0; i < ThemeHelper.PRESETS.length; i++) names[i] = ThemeHelper.PRESETS[i][1];
+        names[ThemeHelper.PRESETS.length] = "自定义色号…";
+        b.setItems(names, (d, which) -> {
+            if (which < ThemeHelper.PRESETS.length) {
+                ThemeHelper.setColor(this, ThemeHelper.PRESETS[which][0]);
+                recreate();
+            } else showHexColorInput();
+        });
+        b.setNegativeButton("取消", null).show();
+    }
+
+    private void showHexColorInput() {
+        EditText input = new EditText(this);
+        input.setHint("#1976D2");
+        input.setText("#1976D2");
+        new android.app.AlertDialog.Builder(this).setTitle("输入十六进制色号")
+                .setView(input)
+                .setPositiveButton("应用", (d, w) -> {
+                    try {
+                        int color = Color.parseColor(input.getText().toString().trim());
+                        ThemeHelper.setColor(this, color);
+                        recreate();
+                    } catch (Exception e) {
+                        Toast.makeText(this, "色号无效，需形如 #RRGGBB", Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .setNegativeButton("取消", null).show();
+    }
+
     // ---------- 深色模式切换 ----------
     private void toggleTheme() {
         int current = AppCompatDelegate.getDefaultNightMode();
@@ -168,8 +204,8 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
         // 探测外置 SD 卡
         File sdCard = findSdCard();
         final File sd = sdCard;
-        btnStorageSdcard.setEnabled(sd != null);
-        btnStorageSdcard.setText(sd == null ? "SD 卡（未检测到）" : "SD 卡");
+        btnStorageSdcard.setEnabled(true); // 保持可点，点了给提示
+        btnStorageSdcard.setText("SD 卡");
 
         currentStorageRoot = internal;
         updateTabStyles(true);
@@ -734,6 +770,7 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
     @Override
     protected void onResume() {
         super.onResume();
+        ThemeHelper.apply(this);
         if (leftPane.getCurrentDir() == null && checkPermission()) leftPane.loadRoot();
     }
 

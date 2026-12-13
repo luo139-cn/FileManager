@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Android 12 Material You 深色配色 -->
-    <color name="a12_primary">#FFD0BCFF</color>
-    <color name="a12_primary_dark">#FF381E72</color>
-    <color name="a12_primary_container">#FF4F378B</color>
-    <color name="a12_on_primary">#FF381E72</color>
-    <color name="a12_on_primary_container">#FFEADDFF</color>
-    <color name="a12_secondary">#FFCCC2DC</color>
-    <color name="a12_secondary_container">#FF4A4458</color>
-    <color name="a12_tertiary">#FFEFB8C8</color>
-    <color name="a12_surface">#FF1D1B20</color>
-    <color name="a12_surface_variant">#FF49454F</color>
+    <!-- 灰黑极简主题（深色） -->
+    <color name="a12_primary">#FFBDBDBD</color>
+    <color name="a12_primary_dark">#FF212121</color>
+    <color name="a12_primary_container">#FF424242</color>
+    <color name="a12_on_primary">#FF212121</color>
+    <color name="a12_on_primary_container">#FFE0E0E0</color>
+    <color name="a12_secondary">#FFB0B0B0</color>
+    <color name="a12_secondary_container">#FF4A4A4A</color>
+    <color name="a12_tertiary">#FFD0D0D0</color>
+    <color name="a12_surface">#FF202020</color>
+    <color name="a12_surface_variant">#FF303030</color>
     <color name="a12_on_surface">#FFF5F5F5</color>
-    <color name="a12_on_surface_variant">#FFCAC4D0</color>
-    <color name="a12_outline">#FF938F99</color>
-    <color name="a12_background">#FF141218</color>
-    <color name="a12_neutral">#FF2B2B2B</color>
+    <color name="a12_on_surface_variant">#FFBDBDBD</color>
+    <color name="a12_outline">#FF757575</color>
+    <color name="a12_background">#FF181818</color>
+    <color name="a12_neutral">#FF2C2C2C</color>
 </resources>
