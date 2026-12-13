@@ -425,6 +425,25 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
         Toast.makeText(this, (move ? "移动" : "复制") + (allOk ? "完成" : "完成（部分同名跳过）"), Toast.LENGTH_SHORT).show();
     }
 
+    // ---------- APK 逆向信息 ----------
+    private void showApkInfo(File apk) {
+        new Thread(() -> {
+            ApkInfo.Info info = ApkInfo.parse(apk, getPackageManager());
+            String text = ApkInfo.format(info);
+            runOnUiThread(() -> {
+                android.webkit.WebView web = new android.webkit.WebView(this);
+                web.loadDataWithBaseURL(null, "<pre style='white-space:pre-wrap;font-size:11px;'>"
+                        + text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                        + "</pre>", "text/html", "UTF-8", null);
+                new android.app.AlertDialog.Builder(this)
+                        .setTitle("APK 信息")
+                        .setView(web)
+                        .setPositiveButton("关闭", null)
+                        .show();
+            });
+        }).start();
+    }
+
     // ---------- 关于 / 开源协议 ----------
     private void showAboutDialog() {
         StringBuilder sb = new StringBuilder();
@@ -512,7 +531,15 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
     @Override
     public void onOpenFile(FilePane pane, File file) {
         String n = file.getName().toLowerCase();
-        if (n.endsWith(".zip")) {
+        if (n.endsWith(".apk")) {
+            new android.app.AlertDialog.Builder(this)
+                    .setTitle(file.getName())
+                    .setMessage("选择操作")
+                    .setPositiveButton("安装", (d, w) -> openFile(file))
+                    .setNeutralButton("APK 信息", (d, w) -> showApkInfo(file))
+                    .setNegativeButton("取消", null)
+                    .show();
+        } else if (n.endsWith(".zip")) {
             showUnzipDialog(file, pane.getCurrentDir(), pane);
         } else if (isTextFile(file)) {
             TextEditor.open(this, file, pane::refresh);
@@ -580,6 +607,8 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
         popup.getMenu().add(0, 2, 2, "压缩为 ZIP");
         popup.getMenu().add(0, 3, 3, "添加到书签");
         popup.getMenu().add(0, 4, 4, "分享");
+        if (file.getName().toLowerCase().endsWith(".apk"))
+            popup.getMenu().add(0, 5, 5, "APK 信息 / 逆向");
         popup.setOnMenuItemClickListener(item -> {
             switch (item.getItemId()) {
                 case 0: showRenameDialog(file, pane); break;
@@ -592,6 +621,7 @@ public class MainActivity extends AppCompatActivity implements FilePane.PaneList
                     } else Toast.makeText(this, "只能收藏文件夹", Toast.LENGTH_SHORT).show();
                     break;
                 case 4: shareFiles(Collections.singletonList(file)); break;
+                case 5: showApkInfo(file); break;
             }
             return true;
         });
